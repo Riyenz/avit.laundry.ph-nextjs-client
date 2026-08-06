@@ -1,0 +1,519 @@
+/* Shared brand shell for every Avit Laundry marketing frame.
+   Tunables are custom properties so a frame can nudge one value from frames.json
+   ("vars") instead of forking the stylesheet.
+
+   Font note. The brand kit (Avit-Laundry-Brand-Kit.pdf) specs four faces — Borsok
+   (display), Fredoka (workhorse), Betm Rounded (supporting copy), TT Milks Casual
+   Pie Base (playful accents). Only Fredoka is the actual licensed brand face; the
+   other three are "install required" and no licensed files have been supplied yet.
+   Until they land, each of those three roles is filled by a distinct free Google
+   Fonts face chosen to match the spec'd face's character, instead of every role
+   collapsing onto Fredoka:
+     - Borsok (bold all-caps display)      -> Baloo 2      (--font-display)
+     - Betm Rounded (warm supporting copy) -> Nunito       (--font-support)
+     - TT Milks Casual Pie (playful/sticker)-> Bagel Fat One (--font-accent)
+   Fredoka itself is live and unchanged (--font-body). Swap any one variable for
+   the real licensed face later — no shell HTML needs to change. */
+
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@300;400;500;600;700&family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;500;600;700;800&family=Bagel+Fat+One&display=swap');
+
+:root {
+  /* Avit Laundry brand palette — Avit-Laundry-Brand-Kit.pdf v1.0, Aug 2026 */
+  --violet: #5f50e6;   /* PRIMARY — logo, buttons, title cards, main fill */
+  --yellow: #ffde59;   /* ACCENT — highlights, pins, CTAs. Never a large field. */
+  --lilac: #f0f0fd;    /* SURFACE — default background instead of pure white */
+  --navy: #181439;     /* TEXT/DARK — body copy + dark backgrounds instead of black */
+
+  --violet-deep: #4a3dbd;
+  --yellow-ink: #4a3300; /* dark label text sat on a yellow chip/tag, if ever needed */
+
+  /* Fredoka is the real, licensed brand face — live and unchanged.
+     The other three are free Google Fonts standing in for the three
+     not-yet-installed faces — see file header. */
+  --font-display: 'Baloo 2', system-ui, sans-serif;      /* stand-in for Borsok */
+  --font-body: 'Fredoka', system-ui, sans-serif;         /* the real workhorse face */
+  --font-support: 'Nunito', system-ui, sans-serif;       /* stand-in for Betm Rounded */
+  --font-accent: 'Bagel Fat One', system-ui, sans-serif; /* stand-in for TT Milks Casual Pie Base */
+
+  --canvas-w: 1080px;
+  --canvas-h: 1080px;
+  --canvas-pad: 96px;
+
+  --brand-gap: 54px;
+  --chips-gap: 44px;
+  --url-gap: 52px;
+
+  --h1-size: 88px;
+  --h1-leading: 0.98;
+  --sub-gap: 34px;
+  --sub-size: 27px;
+  --sub-leading: 1.5;
+  --sub-width: 730px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  width: var(--canvas-w);
+  height: var(--canvas-h);
+  font-family: var(--font-body);
+  background: var(--navy);
+  color: #fff;
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+.canvas {
+  position: relative;
+  width: var(--canvas-w);
+  height: var(--canvas-h);
+  padding: var(--canvas-pad);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  overflow: hidden;
+}
+
+.glow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 58% 44% at 50% 12%, rgb(95 80 230 / 0.28) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+/* Soft circular blobs — the brand kit's own cover treatment, and a nod to
+   laundry bubbles. CSS-only so no shell needs extra markup. */
+.bubbles::before,
+.bubbles::after {
+  content: '';
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.bubbles::before {
+  width: 420px;
+  height: 420px;
+  right: -140px;
+  bottom: -160px;
+  background: rgb(95 80 230 / 0.35);
+}
+
+.bubbles::after {
+  width: 170px;
+  height: 170px;
+  top: -50px;
+  right: -30px;
+  background: rgb(255 222 89 / 0.9);
+}
+
+.watermark {
+  position: absolute;
+  right: -220px;
+  bottom: -240px;
+  width: 760px;
+  height: 760px;
+  opacity: 0.05;
+  pointer-events: none;
+}
+
+.content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  margin-bottom: var(--brand-gap);
+}
+
+.brand img { height: 46px; width: auto; }
+
+h1 {
+  font-family: var(--font-display);
+  font-size: var(--h1-size);
+  font-weight: 700;
+  line-height: var(--h1-leading);
+  letter-spacing: -0.02em;
+}
+
+h1 em { font-style: normal; color: inherit; }
+
+.sub {
+  margin-top: var(--sub-gap);
+  font-family: var(--font-support);
+  font-size: var(--sub-size);
+  line-height: var(--sub-leading);
+  color: rgb(255 255 255 / 0.62);
+  max-width: var(--sub-width);
+}
+
+.chips {
+  margin-top: var(--chips-gap);
+  display: flex;
+  gap: 12px;
+}
+
+.chips:empty { display: none; }
+
+.chip {
+  font-size: 21px;
+  font-weight: 600;
+  color: rgb(255 255 255 / 0.75);
+  background: rgb(255 255 255 / 0.08);
+  border: 1px solid rgb(255 255 255 / 0.16);
+  border-radius: 999px;
+  padding: 13px 26px;
+}
+
+.chip.hot {
+  color: var(--yellow);
+  background: rgb(255 222 89 / 0.14);
+  border-color: rgb(255 222 89 / 0.38);
+}
+
+.url {
+  margin-top: var(--url-gap);
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--yellow);
+  color: var(--navy);
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  border-radius: 16px;
+  padding: 19px 32px;
+}
+
+.foot {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 68px;
+  z-index: 2;
+  font-size: 19px;
+  font-weight: 500;
+  color: rgb(255 255 255 / 0.4);
+}
+
+.foot b { color: rgb(255 255 255 / 0.68); font-weight: 600; }
+
+/* Screen frames wrap a real capture of the running site — never a CSS rebuild of
+   the UI, which drifts from the product the moment either one changes. */
+
+body.screen {
+  background: radial-gradient(ellipse 78% 56% at 50% 4%, rgb(95 80 230 / 0.22), transparent 64%), var(--navy);
+}
+
+.screen .canvas {
+  padding: 72px 60px;
+  text-align: initial;
+}
+
+.caption {
+  font-family: var(--font-display);
+  font-size: 38px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  text-align: center;
+  margin-bottom: 12px;
+}
+
+.caption em { font-style: normal; color: inherit; }
+
+.note {
+  font-family: var(--font-support);
+  font-size: 23px;
+  font-weight: 500;
+  color: rgb(255 255 255 / 0.55);
+  text-align: center;
+  margin-bottom: 38px;
+  max-width: 780px;
+}
+
+/* Sized to a 1440x900 capture scaled to 960 wide, so the site keeps its own
+   proportions. The fixed height crops the last 32px of the viewport, where the
+   dev-tools badge sits. */
+.window {
+  width: var(--window-w, 960px);
+  height: var(--window-h, 578px);
+  border-radius: 22px;
+  overflow: hidden;
+  border: 1px solid rgb(255 255 255 / 0.12);
+  box-shadow: 0 48px 120px rgb(0 0 0 / 0.5);
+  background: var(--lilac);
+}
+
+.window img { display: block; width: var(--window-w, 960px); }
+
+.screen .foot {
+  position: static;
+  margin-top: 34px;
+  font-size: 20px;
+}
+
+/* ─── Layout variants ────────────────────────────────────────────────────────
+   Alternate shells so a carousel does not run five identical dark, centred
+   frames. Each owns its own surface, alignment and type scale; they share only
+   the brand marks and the tunables above.
+
+   poster / paper / card share one slot contract — label / well / heading / sub
+   / foot — so swapping between them is a single word in frames.json. The base
+   (unclassed body) rules above are the "cover" shell: night, centred, chips +
+   URL button. */
+
+/* Poster — full-bleed navy, one giant statement. For the line that should be
+   read rather than studied. Openers, closers. */
+body.poster {
+  background:
+    radial-gradient(ellipse 74% 52% at 18% 0%, rgb(95 80 230 / 0.3), transparent 64%),
+    var(--navy);
+  color: #fff;
+}
+
+.poster .canvas { padding: 96px; text-align: left; align-items: flex-start; }
+.poster .content { align-items: flex-start; }
+
+.poster .label:empty { display: none; }
+
+.poster .label {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--yellow);
+  margin-bottom: 30px;
+}
+
+.poster h1 { font-size: var(--h1-size, 96px); max-width: 860px; }
+
+.poster .sub { color: rgb(255 255 255 / 0.6); }
+
+.poster .well { margin-top: 40px; }
+.poster .well:empty { display: none; }
+.poster .well img { max-width: 100%; max-height: 320px; border-radius: 20px; }
+
+.poster .foot { text-align: left; left: 96px; right: 96px; }
+
+/* Paper — Cloud Lilac, left-aligned, editorial. The strongest break from the
+   dark frames: put it next to one and the feed stops looking like a single
+   block. The only light shell besides Card. */
+body.paper {
+  background:
+    radial-gradient(ellipse 60% 40% at 88% 6%, rgb(95 80 230 / 0.12), transparent 62%),
+    var(--lilac);
+  color: var(--navy);
+}
+
+.paper .canvas {
+  align-items: flex-start;
+  justify-content: center;
+  text-align: left;
+  padding: 88px;
+}
+
+.paper .content { align-items: flex-start; }
+
+.paper .label:empty { display: none; }
+
+.paper .label {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--violet);
+  margin-bottom: 26px;
+}
+
+.paper h1 {
+  font-size: var(--h1-size, 80px);
+  line-height: 1.03;
+  letter-spacing: -0.02em;
+}
+
+.paper .sub {
+  color: rgb(24 20 57 / 0.62);
+  max-width: 760px;
+}
+
+.paper .well { margin-top: 44px; width: 100%; }
+.paper .well:empty { display: none; }
+.paper .well img { max-width: 100%; max-height: 320px; border-radius: 18px; }
+
+/* A row of supporting figures along the bottom, so the frame carries more than
+   one fact without a second slide. Drop this markup into the well slot. */
+.paper .strip {
+  align-self: stretch;
+  display: flex;
+  gap: 0;
+  border-top: 1px solid rgb(24 20 57 / 0.14);
+  padding-top: 28px;
+}
+
+.paper .strip > div { flex: 1; padding-right: 24px; }
+
+.paper .strip b {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 44px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  color: var(--navy);
+}
+
+.paper .strip span {
+  display: block;
+  margin-top: 10px;
+  font-size: 20px;
+  font-weight: 500;
+  color: rgb(24 20 57 / 0.55);
+}
+
+/* Card — Avit Violet field, white sheet. Colour owns the frame, content stays
+   on paper, so it breaks up a run of dark frames without becoming another dark
+   frame. */
+body.card {
+  background:
+    radial-gradient(ellipse 70% 50% at 20% 0%, rgb(255 222 89 / 0.28), transparent 62%),
+    var(--violet);
+}
+
+.card .canvas { padding: 84px; align-items: stretch; justify-content: center; }
+
+.card .sheet {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  color: var(--navy);
+  border-radius: 34px;
+  padding: 172px 76px 76px;
+  text-align: left;
+}
+
+.card .sheet .brand { position: absolute; top: 76px; left: 76px; margin: 0; }
+
+.card .label:empty { display: none; }
+
+.card .label {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--violet);
+  margin-bottom: 26px;
+}
+
+.card h1 { font-size: var(--h1-size, 68px); line-height: 1.05; letter-spacing: -0.02em; }
+.card .sub { margin-top: 20px; font-size: var(--sub-size, 26px); color: rgb(24 20 57 / 0.62); max-width: 700px; }
+
+.card .well { margin-top: 36px; }
+.card .well:empty { display: none; }
+.card .well img { max-width: 100%; max-height: 340px; border-radius: 16px; }
+
+.card .foot { position: static; margin-top: 56px; text-align: left; color: rgb(24 20 57 / 0.4); }
+.card .foot b { color: rgb(24 20 57 / 0.64); }
+
+/* Rail — a dated sequence rather than a statement. No headline block, no hero
+   figure: the structure is the content. Works for a story arc, a promo in
+   three steps, a branch opening countdown. */
+body.rail { background: var(--navy); color: #fff; }
+
+.rail .canvas {
+  align-items: flex-start;
+  justify-content: center;
+  text-align: left;
+  padding: 92px;
+}
+
+.rail .content { align-items: flex-start; width: 100%; }
+
+.rail .lede {
+  font-family: var(--font-display);
+  font-size: 46px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-bottom: 62px;
+}
+
+.rail .steps { width: 100%; }
+
+.rail .step {
+  position: relative;
+  display: grid;
+  grid-template-columns: 196px 1fr;
+  align-items: start;
+  gap: 28px;
+  padding: 0 0 62px 46px;
+}
+
+.rail .step:last-child { padding-bottom: 0; }
+
+/* The connector is drawn per step rather than as one absolute line, so
+   removing or adding a milestone cannot leave a rail hanging past the last dot. */
+.rail .step::before {
+  content: '';
+  position: absolute;
+  left: 10px;
+  top: 26px;
+  bottom: 0;
+  width: 2px;
+  background: rgb(255 255 255 / 0.16);
+}
+
+.rail .step:last-child::before { display: none; }
+
+.rail .step::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 8px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--navy);
+  border: 2px solid rgb(255 255 255 / 0.3);
+}
+
+.rail .step.now::after {
+  background: var(--yellow);
+  border-color: var(--yellow);
+}
+
+.rail .when {
+  font-size: 25px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: rgb(255 255 255 / 0.45);
+  padding-top: 4px;
+}
+
+.rail .step.now .when { color: var(--yellow); }
+
+.rail .what {
+  font-size: 36px;
+  font-weight: 600;
+  line-height: 1.32;
+  letter-spacing: -0.01em;
+  color: rgb(255 255 255 / 0.8);
+}
+
+.rail .step.now .what { color: #fff; font-weight: 700; }
+
+/* The base foot spans the whole canvas; on a padded, left-aligned shell that
+   puts it hard against the edge. */
+.rail .foot { left: 92px; right: 92px; text-align: left; }

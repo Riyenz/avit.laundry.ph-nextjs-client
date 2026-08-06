@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title data-slot="title">Avit Laundry</title>
+<link rel="stylesheet" href="../frame.css">
+</head>
+<body class="rail">
+  <div class="canvas">
+    <div class="content">
+      <div class="brand">
+        <img src="../../../public/images/AVIT_LAUNDRY_HORIZONTAL_WHITE.png" alt="Avit Laundry">
+      </div>
+
+      <div class="lede" data-slot="lede"></div>
+
+      <div class="steps">
+        <div class="step">
+          <div class="when" data-slot="w1"></div>
+          <div class="what" data-slot="t1"></div>
+        </div>
+        <div class="step">
+          <div class="when" data-slot="w2"></div>
+          <div class="what" data-slot="t2"></div>
+        </div>
+        <div class="step now">
+          <div class="when" data-slot="w3"></div>
+          <div class="what" data-slot="t3"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="foot" data-slot="foot"></div>
+  </div>
+</body>
+</html>

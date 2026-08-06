@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "marketing:render": "node marketing/lib/render.mjs"
   },
   "dependencies": {
     "@svgr/webpack": "^6.4.0",
@@ -17,6 +18,7 @@
     "swiper": "^8.4.2"
   },
   "devDependencies": {
+    "@playwright/test": "^1.59.1",
     "autoprefixer": "^10.4.12",
     "eslint": "8.24.0",
     "eslint-config-next": "12.3.1",

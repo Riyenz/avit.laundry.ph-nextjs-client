@@ -45,13 +45,13 @@ export default function TopNavbar() {
       <div className="avit-container py-3 flex items-center lg:py-6">
         <img
           className="h-[60px] hidden lg:block"
-          src="/images/AVIT_LAUNDRY_HORIZONTAL.svg"
+          src="/images/AVIT_LAUNDRY_HORIZONTAL.png"
           alt="AVIT_LAUNDRY_HORIZONTAL"
         />
         <img
           className="h-[40px] lg:hidden"
-          src="/images/AVIT_LAUNDRY_LOGO.svg"
-          alt="AVIT_LAUNDRY_LOGO"
+          src="/images/AVIT_LAUNDRY_ICON.png"
+          alt="AVIT_LAUNDRY_ICON"
         />
 
         <div className="ml-auto grid grid-flow-col gap-6">

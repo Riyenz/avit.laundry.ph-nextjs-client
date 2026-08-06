@@ -1,0 +1,42 @@
+{
+  "frames": [
+    {
+      "html": "cover.html",
+      "out": "01-cover.png",
+      "slots": {
+        "title": "Wash, dry, fold — picked up and delivered — Avit Laundry",
+        "heading": "Wash, dry, fold —<br><em>picked up and delivered.</em>",
+        "sub": "Skip the trip to the laundromat. We collect, clean, and bring it back to your door.",
+        "url": "facebook.com/avit.laundry",
+        "foot": "<b>BLK 1 LOT 10 Terra Alta Homes</b> &nbsp;·&nbsp; Dasmariñas, Cavite"
+      },
+      "chips": [
+        "Pickup & delivery",
+        "Mon–Sun, 7am–7pm",
+        { "label": "GCash · Maya · Cards", "hot": true }
+      ]
+    },
+    {
+      "html": "paper.html",
+      "out": "02-scan-to-pay.png",
+      "slots": {
+        "title": "No cash, no problem — Avit Laundry",
+        "label": "How to pay",
+        "heading": "No cash?<br><em>No problem.</em>",
+        "sub": "Scan the QR at pickup or drop-off and pay with GCash, PayMaya, ShopeePay, or a credit/debit card.",
+        "well": "<img src=\"../../../public/images/AVIT_LAUNDRY_SCAN_TO_PAY.png\" alt=\"\">"
+      }
+    },
+    {
+      "html": "card.html",
+      "out": "03-book.png",
+      "slots": {
+        "title": "Book a pickup today — Avit Laundry",
+        "label": "Get in touch",
+        "heading": "Book a pickup today.",
+        "sub": "Call or message us and we will swing by, no drop-off required.",
+        "foot": "<b>Call anytime</b> &nbsp;·&nbsp; +63 976 339 9092"
+      }
+    }
+  ]
+}
