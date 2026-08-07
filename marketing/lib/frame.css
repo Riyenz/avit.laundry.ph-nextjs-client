@@ -98,7 +98,7 @@ body {
   height: 420px;
   right: -140px;
   bottom: -160px;
-  background: rgb(95 80 230 / 0.35);
+  background: var(--bubble-blue, rgb(95 80 230 / 0.35));
 }
 
 .bubbles::after {
@@ -134,6 +134,21 @@ body {
 }
 
 .brand img { height: 46px; width: auto; }
+
+.badge:empty { display: none; }
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  margin-bottom: 30px;
+  font-family: var(--font-body);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--navy);
+  background: var(--yellow);
+  border-radius: 999px;
+  padding: 11px 22px;
+}
 
 h1 {
   font-family: var(--font-display);
@@ -173,9 +188,9 @@ h1 em { font-style: normal; color: inherit; }
 }
 
 .chip.hot {
-  color: var(--yellow);
-  background: rgb(255 222 89 / 0.14);
-  border-color: rgb(255 222 89 / 0.38);
+  color: var(--navy);
+  background: var(--yellow);
+  border-color: var(--yellow);
 }
 
 .url {
@@ -350,6 +365,9 @@ body.paper {
 .paper .well { margin-top: 44px; width: 100%; }
 .paper .well:empty { display: none; }
 .paper .well img { max-width: 100%; max-height: 320px; border-radius: 18px; }
+
+.paper .foot { left: 88px; right: 88px; text-align: left; color: rgb(24 20 57 / 0.45); }
+.paper .foot b { color: rgb(24 20 57 / 0.7); }
 
 /* A row of supporting figures along the bottom, so the frame carries more than
    one fact without a second slide. Drop this markup into the well slot. */

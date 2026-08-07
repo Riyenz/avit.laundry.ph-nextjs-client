@@ -1,0 +1,53 @@
+{
+  "frames": [
+    {
+      "html": "cover.html",
+      "out": "01-teaser.png",
+      "slots": {
+        "title": "AVIT Rewards is coming soon — Avit Laundry",
+        "badge": "Coming soon",
+        "heading": "Earn Bubble Points.<br><em>Redeem free loads.</em>",
+        "sub": "AVIT Rewards is almost here — every paid order earns Bubble Points automatically. Verify your phone with a quick OTP to redeem them for a load on us.",
+        "url": "facebook.com/avit.laundry",
+        "foot": "<b>AVIT Rewards</b> &nbsp;·&nbsp; Launching soon"
+      },
+      "chips": [
+        "Earn on every order",
+        "No app needed"
+      ]
+    },
+    {
+      "html": "receipt-mock.html",
+      "out": "02-receipt-preview.png",
+      "slots": {
+        "title": "Bubble Points on your receipt — Avit Laundry",
+        "caption": "Your Bubble Points, right on the <em>receipt.</em>",
+        "note": "No app to download — every paid order earns them automatically."
+      }
+    },
+    {
+      "html": "otp-mock.html",
+      "out": "03-otp-claim.png",
+      "slots": {
+        "title": "Redeem your Bubble Points via phone OTP — Avit Laundry",
+        "caption": "Redeem it with a <em>text message.</em>",
+        "note": "Verify your phone via OTP to cash in your Bubble Points for a free load."
+      }
+    },
+    {
+      "html": "rail.html",
+      "out": "04-how-it-works.png",
+      "slots": {
+        "title": "How AVIT Rewards will work — Avit Laundry",
+        "lede": "How AVIT Rewards will work",
+        "w1": "Step 1",
+        "t1": "Book a wash — pickup, drop-off, or in-store.",
+        "w2": "Step 2",
+        "t2": "Bubble Points are added automatically, every paid order.",
+        "w3": "Step 3",
+        "t3": "Verify your phone via OTP to redeem for a free load.",
+        "foot": "<b>Follow us</b> &nbsp;·&nbsp; facebook.com/avit.laundry"
+      }
+    }
+  ]
+}

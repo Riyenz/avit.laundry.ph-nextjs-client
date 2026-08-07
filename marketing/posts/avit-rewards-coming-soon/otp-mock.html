@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title data-slot="title">Avit Laundry</title>
+<link rel="stylesheet" href="../../lib/frame.css">
+<style>
+  .canvas { padding: 60px 60px 50px; }
+  .note { margin-bottom: 34px; }
+
+  /* The phone's native Messages app, not a custom AVIT app screen — the
+     whole point of this concept is that no app install is required, so the
+     UI chrome deliberately looks like stock SMS, not a branded product. */
+  .phone {
+    position: relative;
+    width: 412px;
+    height: 846px;
+    background: var(--navy);
+    border-radius: 48px;
+    padding: 14px;
+    box-shadow: 0 50px 110px rgb(0 0 0 / 0.5);
+  }
+
+  .phone-screen {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    background: #f4f4f8;
+    border-radius: 36px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .notch {
+    position: absolute;
+    top: 14px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 118px;
+    height: 24px;
+    background: var(--navy);
+    border-radius: 14px;
+    z-index: 3;
+  }
+
+  .statusbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 26px 0;
+    font-family: var(--font-body);
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--navy);
+  }
+
+  .appbar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 20px 22px 16px;
+    background: #fff;
+    border-bottom: 1px solid rgb(24 20 57 / 0.08);
+  }
+
+  .appbar .back {
+    color: rgb(24 20 57 / 0.35);
+    flex-shrink: 0;
+  }
+
+  .appbar .avatar {
+    flex-shrink: 0;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: var(--violet);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .appbar .who .name {
+    font-family: var(--font-body);
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--navy);
+  }
+
+  .appbar .who .sub {
+    margin-top: 1px;
+    font-family: var(--font-support);
+    font-size: 12px;
+    font-weight: 600;
+    color: rgb(24 20 57 / 0.4);
+  }
+
+  .thread {
+    flex: 1;
+    padding: 22px 22px 0;
+  }
+
+  .msg {
+    max-width: 82%;
+    margin-bottom: 8px;
+  }
+
+  .msg .bubble {
+    background: #fff;
+    border: 1px solid rgb(24 20 57 / 0.08);
+    border-radius: 20px;
+    border-bottom-left-radius: 6px;
+    padding: 14px 16px;
+    font-family: var(--font-body);
+    font-size: 14.5px;
+    font-weight: 500;
+    line-height: 1.42;
+    color: var(--navy);
+  }
+
+  .msg .bubble b { font-weight: 700; color: var(--violet); }
+
+  .msg .time {
+    margin: 6px 4px 18px;
+    font-family: var(--font-support);
+    font-size: 11px;
+    font-weight: 600;
+    color: rgb(24 20 57 / 0.35);
+  }
+
+  .msg.confirm .bubble {
+    background: var(--violet);
+    border-color: var(--violet);
+    color: #fff;
+  }
+
+  .msg.confirm .bubble b { color: var(--yellow); }
+
+  .home-indicator {
+    margin: 10px auto 14px;
+    width: 130px;
+    height: 5px;
+    border-radius: 999px;
+    background: rgb(24 20 57 / 0.18);
+  }
+</style>
+</head>
+<body>
+  <div class="glow"></div>
+  <div class="canvas">
+    <div class="content">
+      <div class="caption" data-slot="caption"></div>
+      <div class="note" data-slot="note"></div>
+
+      <div class="phone">
+        <div class="phone-screen">
+          <div class="notch"></div>
+
+          <div class="statusbar">
+            <span>9:41</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8.5a15 15 0 0 1 20 0"/><path d="M5.5 12a10 10 0 0 1 13 0"/><path d="M9 15.5a5 5 0 0 1 6 0"/><circle cx="12" cy="19" r="1" fill="currentColor" stroke="none"/></svg>
+          </div>
+
+          <div class="appbar">
+            <svg class="back" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg>
+            <div class="avatar">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="7.5" cy="7" r="0.9" fill="currentColor" stroke="none"/><circle cx="12" cy="14" r="5"/><path d="M9.6 14a2.4 2.4 0 0 1 4.8 0"/></svg>
+            </div>
+            <div class="who">
+              <div class="name">AVIT Laundry</div>
+              <div class="sub">Text Message</div>
+            </div>
+          </div>
+
+          <div class="thread">
+            <div class="msg">
+              <div class="bubble">Hi Juan! Your <b>Bubble Points</b> are enough for a free load. Your OTP is <b>385204</b> &mdash; enter it to verify your number and redeem. Valid for 10 minutes.</div>
+              <div class="time">3:32 PM</div>
+            </div>
+
+            <div class="msg confirm">
+              <div class="bubble">&#10003; Verified! Your <b>free load</b> is redeemed &mdash; show this text at drop-off or pickup.</div>
+              <div class="time">3:33 PM</div>
+            </div>
+          </div>
+
+          <div class="home-indicator"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

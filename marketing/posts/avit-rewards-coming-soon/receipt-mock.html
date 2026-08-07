@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title data-slot="title">Avit Laundry</title>
+<link rel="stylesheet" href="../../lib/frame.css">
+<style>
+  .canvas { padding: 60px 60px 50px; }
+  .note { margin-bottom: 34px; }
+
+  /* Illustrative concept, not a real capture — styled to echo the shape of
+     an actual AVIT job-order receipt (icon, JOB ORDER header, dashed
+     dividers, itemized rows) with a Bubble Points line added on top. */
+  .receipt {
+    width: 440px;
+    background: #fff;
+    border-radius: 26px;
+    padding: 40px 36px 34px;
+    box-shadow: 0 40px 100px rgb(0 0 0 / 0.4);
+    color: var(--navy);
+  }
+
+  .receipt .mark {
+    display: block;
+    margin: 0 auto 18px;
+    width: 64px;
+    height: 64px;
+  }
+
+  .receipt .branch {
+    text-align: center;
+    font-family: var(--font-body);
+    font-size: 19px;
+    font-weight: 700;
+    color: var(--navy);
+  }
+
+  .receipt .address {
+    margin-top: 4px;
+    text-align: center;
+    font-family: var(--font-support);
+    font-size: 13px;
+    font-weight: 600;
+    color: rgb(24 20 57 / 0.5);
+  }
+
+  .receipt .title {
+    margin-top: 18px;
+    text-align: center;
+    font-family: var(--font-display);
+    font-size: 21px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: var(--navy);
+  }
+
+  .row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    font-family: var(--font-body);
+    font-size: 15px;
+  }
+
+  .meta { margin-top: 20px; }
+  .meta .row { color: rgb(24 20 57 / 0.55); font-weight: 500; }
+  .meta .row b { color: var(--navy); font-weight: 600; }
+
+  .divider {
+    margin: 18px 0;
+    border-top: 2px dashed rgb(24 20 57 / 0.16);
+  }
+
+  .items .row { padding: 5px 0; }
+  .items .row.sub { color: rgb(24 20 57 / 0.5); font-size: 14px; }
+  .items .row b { font-weight: 600; }
+
+  .totals .row { padding: 4px 0; font-weight: 700; font-size: 16px; }
+  .totals .row.balance {
+    margin-top: 8px;
+    padding: 12px 14px;
+    border: 2px solid var(--navy);
+    border-radius: 12px;
+  }
+
+  /* The new part — everything above this echoes the real receipt today. */
+  .points-box {
+    margin-top: 20px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: var(--lilac);
+    border-radius: 16px;
+    padding: 16px 18px;
+  }
+
+  .points-box .icon {
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: #fff;
+    color: var(--violet);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .points-box .label {
+    font-family: var(--font-support);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: rgb(24 20 57 / 0.5);
+  }
+
+  .points-box .value {
+    margin-top: 2px;
+    font-family: var(--font-display);
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--violet);
+  }
+
+  .foot-note {
+    margin-top: 20px;
+    text-align: center;
+    font-family: var(--font-support);
+    font-size: 13px;
+    font-weight: 500;
+    color: rgb(24 20 57 / 0.45);
+  }
+
+  .foot-note .new {
+    display: block;
+    margin-top: 8px;
+    font-family: var(--font-body);
+    font-weight: 700;
+    color: var(--violet);
+  }
+
+  .foot-note .new span {
+    display: inline-block;
+    margin-right: 6px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: var(--navy);
+    background: var(--yellow);
+    border-radius: 999px;
+    padding: 3px 8px;
+    vertical-align: middle;
+  }
+</style>
+</head>
+<body>
+  <div class="glow"></div>
+  <div class="canvas">
+    <div class="content">
+      <div class="caption" data-slot="caption"></div>
+      <div class="note" data-slot="note"></div>
+
+      <div class="receipt">
+        <svg class="mark" viewBox="0 0 24 24" fill="none" stroke="var(--violet)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="7.5" cy="7" r="0.9" fill="var(--violet)" stroke="none"/><circle cx="12" cy="14" r="5"/><path d="M9.6 14a2.4 2.4 0 0 1 4.8 0"/></svg>
+
+        <div class="branch">AVIT Laundry &ndash; Paliparan 1</div>
+        <div class="address">Paliparan 1, Dasmari&ntilde;as, Cavite</div>
+
+        <div class="title">JOB ORDER</div>
+
+        <div class="meta">
+          <div class="row"><span>Date</span><b>Aug 20, 2026 &middot; 3:15 PM</b></div>
+          <div class="row"><span>Customer</span><b>Juan Dela Cruz</b></div>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="items">
+          <div class="row"><span>Wash &amp; Fold x2</span><b>&#8369;360.00</b></div>
+          <div class="row"><span>Delivery Fee</span><b>&#8369;50.00</b></div>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="totals">
+          <div class="row"><span>Total Amount</span><span>&#8369;410.00</span></div>
+          <div class="row"><span>Payment</span><span>&#8369;410.00</span></div>
+          <div class="row balance"><span>Balance</span><span>&#8369;0.00</span></div>
+        </div>
+
+        <div class="points-box">
+          <div class="icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="9" r="5"/><circle cx="17" cy="15" r="3"/></svg>
+          </div>
+          <div>
+            <div class="label">Bubble Points earned</div>
+            <div class="value">+41 pts</div>
+          </div>
+        </div>
+
+        <div class="foot-note">
+          Keep this receipt to claim your laundry.
+          <span class="new"><span>NEW</span>Bubble Points added &mdash; redeem via phone OTP anytime</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

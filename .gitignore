@@ -37,3 +37,4 @@ next-env.d.ts
 
 # marketing kit renders (sources are tracked, PNGs are not)
 /marketing/output/
+.env*

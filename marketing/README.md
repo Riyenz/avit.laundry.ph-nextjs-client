@@ -72,6 +72,21 @@ top of `frame.css` and repoint the matching variable — no shell HTML needs to
 change. Flag it if the licensed files can't be found; the brand kit itself
 asks for this to be confirmed before design work starts.
 
+## Branches
+
+Confirmed directly by the owner (2026-08-06) — not all are in the live
+codebase yet, so check the "In codebase" column before treating one as
+already sourced there.
+
+| Branch | Address | Phone | In codebase |
+| --- | --- | --- | --- |
+| Paliparan 1, Dasmariñas | BLK 1 LOT 10 Terra Alta Homes, Paliparan 1, Dasmariñas, Cavite | 0976 339 9092 | Yes — `components/TopNavbar.js` |
+| Salitran I, Dasmariñas | Brel Commercial Bldg., Salitran I, Dasmariñas, Cavite | 0976 236 0850 | No |
+| Silang | Kiamzon Bldg., Poblacion II, Silang, Cavite | 0976 590 9498 | No |
+
+All branches: open Monday to Sunday, 7:00 AM to 7:00 PM. One shared Facebook
+Page across all branches: `facebook.com/avit.laundry`.
+
 ## The shells (`marketing/lib/templates/`)
 
 | Template | Surface | Reach for it when |
@@ -106,10 +121,10 @@ Rules that keep it from reading as generated:
 
 - **Never invent a claim.** Prices, hours, phone, address, and payment
   methods should trace back to something already in the repo
-  (`components/TopNavbar.js`, `components/home/HomeHeroSection.js`) or a
-  real asset in `public/images/`. No production site URL is confirmed live
-  in this repo yet — point CTAs at the confirmed Facebook Page
-  (`facebook.com/avit.laundry`) until one exists.
+  (`components/TopNavbar.js`, `components/home/HomeHeroSection.js`), the
+  Branches table above, or a real asset in `public/images/`. No production
+  site URL is confirmed live in this repo yet — point CTAs at the confirmed
+  Facebook Page (`facebook.com/avit.laundry`) until one exists.
 - **Screens must be real captures**, wrapped in `screen.html` — never a CSS
   rebuild of the site, which drifts the moment either one changes.
 - **Furniture may repeat** (the logo, a phone number, a price) but don't
