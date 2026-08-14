@@ -1,21 +1,40 @@
-# Avit Laundry social kit
+# AVIT Laundry social kit
 
 Renders on-brand Facebook / Instagram / LinkedIn image carousels from HTML
 shells, so every post shares one visual system instead of being designed from
-scratch. Built from `Avit-Laundry-Brand-Kit.pdf` (v1.0, Aug 2026) and modeled
-on the same kit ClockTap uses for its own marketing posts.
+scratch. Built from the brand kit in `marketing/brandkit/` and modeled on the
+same kit ClockTap uses for its own marketing posts.
 
 ## Quick start
 
 ```bash
 npm run marketing:render <slug>      # render one post
 npm run marketing:render -- --all    # render every post
+npm run brandkit:render              # rebuild the brand kit PDF + previews
 ```
 
 Output PNGs land in `marketing/output/<slug>/`, gitignored — commit the
 sources (`frames.json`, any bespoke `*.html`), not the renders. First run
 needs a Chromium binary: `npx playwright install chromium` (already done in
 this checkout).
+
+## The brand kit (`marketing/brandkit/`)
+
+`brandkit.html` is the source of truth for the palette, the font set and the
+logo lockups — a 4-page A4 document (cover, colours, fonts, logo assets) that
+Chromium renders to `marketing/output/brandkit/AVIT-Laundry-Brand-Kit.pdf`
+plus one PNG preview per page. Edit the HTML and re-render; never hand-edit
+the PDF.
+
+v1.1 (Aug 2026) replaces the earlier `Avit-Laundry-Brand-Kit.pdf` v1.0, which
+had no source file in the repo and spelled the brand "Avit Laundry". It is
+**AVIT Laundry**, and the lead colour is **AVIT Violet**. Section 02 now
+documents the three stand-in faces that actually render today instead of
+listing the unlicensed faces alone.
+
+Everything in the kit traces back to this repo — the palette and font
+variables to `marketing/lib/frame.css`, the lockups to `public/images/`. Keep
+those three in step: change a token in one, change it in all.
 
 ## Brand assets (`public/images/`)
 

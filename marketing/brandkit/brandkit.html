@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>AVIT Laundry — Brand Kit</title>
+<style>
+  /* The four faces the kit itself is set in are the same four the marketing shells
+     use — see marketing/lib/frame.css. Fredoka is the real licensed brand face;
+     Baloo 2 / Nunito / Bagel Fat One stand in for the three faces that still need
+     licensed files. Section 02 documents that state rather than hiding it. */
+  @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@300;400;500;600;700&family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;500;600;700;800&family=Bagel+Fat+One&display=swap');
+
+  :root {
+    --violet: #5f50e6;
+    --yellow: #ffde59;
+    --lilac: #f0f0fd;
+    --navy: #181439;
+
+    --violet-deep: #4a3dbd;
+    --navy-soft: #2a2358;
+
+    --font-display: 'Baloo 2', system-ui, sans-serif;
+    --font-body: 'Fredoka', system-ui, sans-serif;
+    --font-support: 'Nunito', system-ui, sans-serif;
+    --font-accent: 'Bagel Fat One', system-ui, sans-serif;
+    --font-mono: 'SFMono-Regular', Menlo, monospace;
+
+    --muted: rgba(24, 20, 57, 0.58);
+    --faint: rgba(24, 20, 57, 0.40);
+    --line: rgba(24, 20, 57, 0.12);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  @page { size: A4 portrait; margin: 0; }
+
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+  body {
+    font-family: var(--font-body);
+    color: var(--navy);
+    background: #fff;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .page {
+    position: relative;
+    width: 210mm;
+    height: 297mm;
+    padding: 16mm 17mm 13mm;
+    overflow: hidden;
+    background: #fff;
+    display: flex;
+    flex-direction: column;
+    page-break-after: always;
+  }
+  .page:last-child { page-break-after: auto; }
+
+  /* Flat fills only. Chromium's PDF export drops blurred shadows and masks, so the
+     cover's depth comes from overlapping opaque circles instead. */
+  .page--cover {
+    background: var(--navy);
+    color: #fff;
+    padding: 0;
+  }
+
+  .blob {
+    position: absolute;
+    border-radius: 50%;
+  }
+  .blob--tl { width: 118mm; height: 118mm; left: -34mm; top: -22mm; background: var(--violet); opacity: 0.20; }
+  .blob--mid { width: 176mm; height: 176mm; left: 22mm; top: -48mm; background: var(--violet); opacity: 0.13; }
+  .blob--bl { width: 96mm; height: 96mm; left: -30mm; bottom: -34mm; background: var(--violet); opacity: 0.16; }
+  .blob--br { width: 74mm; height: 74mm; right: -22mm; bottom: 26mm; background: var(--violet); opacity: 0.34; }
+  .dot-accent {
+    position: absolute;
+    right: 34mm; bottom: 62mm;
+    width: 16mm; height: 16mm;
+    border-radius: 50%;
+    background: var(--yellow);
+  }
+
+  .cover-inner {
+    position: relative;
+    z-index: 2;
+    height: 100%;
+    padding: 22mm 17mm 16mm;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .logo-card {
+    width: 96mm;
+    padding: 11mm 10mm;
+    background: #fff;
+    border-radius: 5mm;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .logo-card img { width: 74mm; display: block; }
+
+  .eyebrow {
+    font-family: var(--font-body);
+    font-size: 8.4pt;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--yellow);
+  }
+  .cover-title {
+    margin-top: 3mm;
+    font-family: var(--font-display);
+    font-size: 40pt;
+    font-weight: 800;
+    line-height: 1.02;
+    letter-spacing: -0.01em;
+  }
+  .cover-title span { color: var(--yellow); display: block; }
+  .cover-sub {
+    margin-top: 6mm;
+    font-family: var(--font-support);
+    font-size: 11pt;
+    color: rgba(255, 255, 255, 0.82);
+  }
+
+  .swatch-row { margin-top: 12mm; display: flex; gap: 6mm; }
+  .swatch-chip { width: 20mm; }
+  .swatch-chip i {
+    display: block;
+    width: 20mm; height: 20mm;
+    border-radius: 50%;
+  }
+  .swatch-chip b {
+    display: block;
+    margin-top: 3mm;
+    font-family: var(--font-mono);
+    font-size: 7.2pt;
+    font-weight: 400;
+    letter-spacing: 0.04em;
+    color: rgba(255, 255, 255, 0.72);
+  }
+
+  .cover-meta {
+    margin-top: auto;
+    display: flex;
+    gap: 16mm;
+  }
+  .cover-meta dt {
+    font-size: 7.2pt;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.5);
+  }
+  .cover-meta dd {
+    margin-top: 1.6mm;
+    font-family: var(--font-support);
+    font-size: 10pt;
+    font-weight: 600;
+    color: #fff;
+  }
+
+  /* Inner pages ------------------------------------------------------------ */
+
+  .kicker {
+    font-size: 8pt;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--violet);
+  }
+  h2 {
+    margin-top: 1.5mm;
+    font-family: var(--font-display);
+    font-size: 22pt;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  h2 + .rule {
+    width: 16mm;
+    height: 1.1mm;
+    margin-top: 3mm;
+    border-radius: 1mm;
+    background: var(--violet);
+  }
+  .intro {
+    margin-top: 7mm;
+    font-family: var(--font-support);
+    font-size: 10pt;
+    line-height: 1.55;
+    color: var(--muted);
+    max-width: 155mm;
+  }
+
+  h3 {
+    font-family: var(--font-display);
+    font-size: 13pt;
+    font-weight: 700;
+  }
+
+  /* Colour cards */
+  .swatches {
+    margin-top: 8mm;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 5mm;
+  }
+  .swatch {
+    border: 0.3mm solid var(--line);
+    border-radius: 4mm;
+    overflow: hidden;
+  }
+  .swatch .fill { height: 26mm; }
+  .swatch .body { padding: 4.5mm 4.5mm 5mm; }
+  .swatch .role {
+    font-size: 7pt;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--faint);
+  }
+  .swatch .name {
+    margin-top: 2.5mm;
+    font-family: var(--font-display);
+    font-size: 11.5pt;
+    font-weight: 700;
+    line-height: 1.15;
+  }
+  .swatch .hex {
+    margin-top: 2mm;
+    font-family: var(--font-mono);
+    font-size: 9.5pt;
+    letter-spacing: 0.02em;
+  }
+  .swatch dl {
+    margin-top: 4mm;
+    font-family: var(--font-support);
+    font-size: 7.6pt;
+    line-height: 1.65;
+    color: var(--muted);
+  }
+  .swatch dl b { color: var(--navy); font-weight: 700; }
+
+  /* Balance bar */
+  .balance { margin-top: 7mm; }
+  .balance p {
+    margin-top: 1.5mm;
+    font-family: var(--font-support);
+    font-size: 9pt;
+    color: var(--muted);
+  }
+  .bar {
+    margin-top: 4mm;
+    display: flex;
+    height: 12mm;
+    border-radius: 2mm;
+    overflow: hidden;
+    font-size: 7.6pt;
+    font-weight: 500;
+  }
+  .bar div {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Notes */
+  .notes {
+    margin-top: 7mm;
+    padding: 6mm 7mm;
+    background: var(--lilac);
+    border-radius: 4mm;
+  }
+  .notes ul { margin-top: 4mm; list-style: none; }
+  .notes li {
+    position: relative;
+    padding-left: 6mm;
+    font-family: var(--font-support);
+    font-size: 8.8pt;
+    line-height: 1.6;
+    color: var(--muted);
+  }
+  .notes li + li { margin-top: 3mm; }
+  .notes li::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 1.8mm;
+    width: 2.6mm; height: 2.6mm;
+    border-radius: 50%;
+    background: var(--dot, var(--violet));
+    border: 0.25mm solid var(--line);
+  }
+  .notes li b { color: var(--navy); font-weight: 700; }
+
+  .callout {
+    margin-top: 4.5mm;
+    padding: 4.5mm 5.5mm;
+    border-left: 1.2mm solid var(--violet);
+    background: rgba(95, 80, 230, 0.05);
+    font-family: var(--font-support);
+    font-size: 8.4pt;
+    line-height: 1.6;
+    color: var(--muted);
+  }
+  .callout--warn {
+    border-left-color: var(--yellow);
+    background: rgba(255, 222, 89, 0.16);
+  }
+  .callout b { color: var(--navy); font-weight: 700; }
+
+  /* Font cards */
+  .fonts { margin-top: 6mm; display: flex; flex-direction: column; gap: 3mm; }
+  .font {
+    padding: 4mm 5.5mm;
+    border: 0.3mm solid var(--line);
+    border-radius: 4mm;
+    display: flex;
+    gap: 6mm;
+  }
+  .font .num {
+    flex: none;
+    width: 9mm; height: 9mm;
+    border-radius: 50%;
+    background: var(--violet);
+    color: #fff;
+    font-size: 9pt;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .font-head { display: flex; align-items: center; gap: 3mm; flex-wrap: wrap; }
+  .font-head .face { font-family: var(--font-display); font-size: 13pt; font-weight: 700; }
+  .tag {
+    padding: 1.2mm 3mm;
+    border-radius: 8mm;
+    font-size: 6.6pt;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+  .tag--live { background: rgba(95, 80, 230, 0.12); color: var(--violet-deep); }
+  .tag--todo { background: var(--lilac); color: var(--muted); }
+  .tag--var {
+    font-family: var(--font-mono);
+    letter-spacing: 0;
+    text-transform: none;
+    background: rgba(24, 20, 57, 0.06);
+    color: var(--muted);
+  }
+  .font p {
+    margin-top: 2.5mm;
+    font-family: var(--font-support);
+    font-size: 8.6pt;
+    line-height: 1.55;
+    color: var(--muted);
+  }
+  .specimen {
+    margin-top: 3mm;
+    padding-top: 3mm;
+    border-top: 0.3mm dashed var(--line);
+  }
+  .specimen .label {
+    font-size: 6.8pt;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--faint);
+  }
+  .specimen .line { margin-top: 2mm; font-size: 15pt; line-height: 1.2; }
+  .specimen .glyphs {
+    margin-top: 2mm;
+    font-size: 9.5pt;
+    letter-spacing: 0.02em;
+    color: var(--muted);
+  }
+
+  /* Logo page */
+  .lockups {
+    margin-top: 8mm;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 5mm;
+  }
+  .lockup {
+    border: 0.3mm solid var(--line);
+    border-radius: 4mm;
+    overflow: hidden;
+  }
+  .lockup .stage {
+    height: 32mm;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6mm;
+  }
+  .stage--lilac { background: var(--lilac); }
+  .stage--violet { background: var(--violet); }
+  .stage--navy { background: var(--navy); }
+  .lockup .stage img { max-width: 100%; max-height: 100%; }
+  .lockup .cap {
+    padding: 4mm 5mm 5mm;
+    border-top: 0.3mm solid var(--line);
+  }
+  .lockup .cap b {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 7.4pt;
+    font-weight: 400;
+  }
+  .lockup .cap span {
+    display: block;
+    margin-top: 1.5mm;
+    font-family: var(--font-support);
+    font-size: 7.8pt;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+
+  .foot {
+    margin-top: auto;
+    padding-top: 6mm;
+    border-top: 0.3mm solid var(--line);
+    display: flex;
+    justify-content: space-between;
+    font-family: var(--font-support);
+    font-size: 7.6pt;
+    color: var(--faint);
+  }
+</style>
+</head>
+<body>
+
+<!-- Page 1 — Cover ------------------------------------------------------- -->
+<section class="page page--cover">
+  <div class="blob blob--mid"></div>
+  <div class="blob blob--tl"></div>
+  <div class="blob blob--bl"></div>
+  <div class="blob blob--br"></div>
+  <div class="dot-accent"></div>
+
+  <div class="cover-inner">
+    <div class="logo-card">
+      <img src="../../public/images/AVIT_LAUNDRY_HORIZONTAL.png" alt="AVIT Laundry">
+    </div>
+
+    <div style="margin-top: 18mm;">
+      <div class="eyebrow">Brand Guidelines</div>
+      <div class="cover-title"><span>Brand</span>Kit</div>
+      <div class="cover-sub">The official colour palette and typeface set for AVIT Laundry.</div>
+    </div>
+
+    <div class="swatch-row">
+      <div class="swatch-chip"><i style="background: #5F50E6"></i><b>#5F50E6</b></div>
+      <div class="swatch-chip"><i style="background: #FFDE59"></i><b>#FFDE59</b></div>
+      <div class="swatch-chip"><i style="background: #F0F0FD"></i><b>#F0F0FD</b></div>
+      <div class="swatch-chip"><i style="background: #181439; border: 0.3mm solid rgba(255,255,255,0.35)"></i><b>#181439</b></div>
+    </div>
+
+    <dl class="cover-meta">
+      <div>
+        <dt>Prepared for</dt>
+        <dd>Design &amp; Marketing</dd>
+      </div>
+      <div>
+        <dt>Document</dt>
+        <dd>v1.1</dd>
+      </div>
+      <div>
+        <dt>Date</dt>
+        <dd>August 2026</dd>
+      </div>
+    </dl>
+  </div>
+</section>
+
+<!-- Page 2 — Colours ----------------------------------------------------- -->
+<section class="page">
+  <div class="kicker">Section 01</div>
+  <h2>Brand Colours</h2>
+  <div class="rule"></div>
+
+  <div class="swatches">
+    <div class="swatch">
+      <div class="fill" style="background: #5F50E6"></div>
+      <div class="body">
+        <div class="role">Primary</div>
+        <div class="name">AVIT Violet</div>
+        <div class="hex">#5F50E6</div>
+        <dl><div><b>RGB</b> 95, 80, 230</div><div><b>CMYK</b> 59, 65, 0, 10</div></dl>
+      </div>
+    </div>
+    <div class="swatch">
+      <div class="fill" style="background: #FFDE59"></div>
+      <div class="body">
+        <div class="role">Accent</div>
+        <div class="name">Sunshine Yellow</div>
+        <div class="hex">#FFDE59</div>
+        <dl><div><b>RGB</b> 255, 222, 89</div><div><b>CMYK</b> 0, 13, 65, 0</div></dl>
+      </div>
+    </div>
+    <div class="swatch">
+      <div class="fill" style="background: #F0F0FD"></div>
+      <div class="body">
+        <div class="role">Surface</div>
+        <div class="name">Cloud Lilac</div>
+        <div class="hex">#F0F0FD</div>
+        <dl><div><b>RGB</b> 240, 240, 253</div><div><b>CMYK</b> 5, 5, 0, 1</div></dl>
+      </div>
+    </div>
+    <div class="swatch">
+      <div class="fill" style="background: #181439"></div>
+      <div class="body">
+        <div class="role">Text / Dark</div>
+        <div class="name">Midnight Navy</div>
+        <div class="hex">#181439</div>
+        <dl><div><b>RGB</b> 24, 20, 57</div><div><b>CMYK</b> 58, 65, 0, 78</div></dl>
+      </div>
+    </div>
+  </div>
+
+  <div class="balance">
+    <h3>Suggested Balance</h3>
+    <p>A rough guide for how much of each colour should appear in any single layout or video frame.</p>
+    <div class="bar">
+      <div style="flex: 50; background: #F0F0FD; color: #181439">Cloud Lilac 50%</div>
+      <div style="flex: 30; background: #5F50E6; color: #fff">AVIT Violet 30%</div>
+      <div style="flex: 12; background: #181439; color: #fff">Navy 12%</div>
+      <div style="flex: 8; background: #FFDE59; color: #181439">Yellow 8%</div>
+    </div>
+  </div>
+
+  <div class="notes">
+    <h3>Usage Notes</h3>
+    <ul>
+      <li style="--dot: #5F50E6"><b>AVIT Violet</b> — the lead brand colour. Logo, signage, primary buttons, title cards and the main fill behind key video text.</li>
+      <li style="--dot: #FFDE59"><b>Sunshine Yellow</b> — accent only. Highlights, pins, underlines, price tags, calls to action. Never use it as a large background, and never as body text on white.</li>
+      <li style="--dot: #F0F0FD"><b>Cloud Lilac</b> — the default background and breathing space. Use in place of pure white so layouts stay warm and on-brand.</li>
+      <li style="--dot: #181439"><b>Midnight Navy</b> — all body copy, captions and dark backgrounds. Use this instead of pure black; black is off-brand.</li>
+    </ul>
+  </div>
+
+  <div class="callout callout--warn">
+    <b>Contrast check.</b> White text on AVIT Violet and on Midnight Navy both pass accessibility contrast for large display text. Yellow text needs a Navy or Violet background behind it — yellow on white or on light lilac is not legible, especially at video compression.
+  </div>
+
+  <div class="callout">
+    <b>Print note.</b> The CMYK values above are uncalibrated conversions for reference only. For any professional print run, ask the printer to match the hex values against a physical proof — violet in particular shifts noticeably in CMYK.
+  </div>
+
+  <div class="foot"><span>AVIT Laundry — Brand Kit</span><span>Page 2</span></div>
+</section>
+
+<!-- Page 3 — Fonts ------------------------------------------------------- -->
+<section class="page">
+  <div class="kicker">Section 02</div>
+  <h2>Brand Fonts</h2>
+  <div class="rule"></div>
+
+  <p class="intro" style="margin-top: 5mm;">These four typefaces make up the AVIT Laundry font set — all rounded and friendly, and that softness is what ties the brand together across signage, print, social and the website. Fredoka is the only licensed face on hand today; each of the other three roles has its own free stand-in.</p>
+
+  <div class="fonts">
+    <div class="font">
+      <div class="num">1</div>
+      <div style="flex: 1">
+        <div class="font-head">
+          <span class="face">Borsok</span>
+          <span class="tag tag--todo">Install required</span>
+          <span class="tag tag--var">--font-display</span>
+        </div>
+        <p>Bold rounded display face for big, punchy statements — title cards, branch names, posters and signage. Uppercase, tight tracking, generous scale. <b>Standing in today: Baloo 2.</b></p>
+        <div class="specimen">
+          <div class="label">Specimen — Baloo 2 (stand-in)</div>
+          <div class="line" style="font-family: var(--font-display); font-weight: 800; text-transform: uppercase; letter-spacing: -0.01em">AVIT Laundry — Salitran Branch</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="font">
+      <div class="num">2</div>
+      <div style="flex: 1">
+        <div class="font-head">
+          <span class="face">Fredoka</span>
+          <span class="tag tag--live">Licensed · live</span>
+          <span class="tag tag--var">--font-body</span>
+        </div>
+        <p>Geometric rounded sans, weights 300–700. The everyday workhorse — subheadings, on-screen labels, buttons, pricing and web UI. Free and safe to use anywhere, including the website.</p>
+        <div class="specimen">
+          <div class="label">Specimen — Fredoka</div>
+          <div class="line" style="font-family: var(--font-body); font-weight: 600">AVIT Laundry — Salitran Branch</div>
+          <div class="glyphs" style="font-family: var(--font-body)">ABCDEFGHIJKLMNOPQRSTUVWXYZ &nbsp; 0123456789 &nbsp; ₱ &amp; ! ?</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="font">
+      <div class="num">3</div>
+      <div style="flex: 1">
+        <div class="font-head">
+          <span class="face">Betm Rounded</span>
+          <span class="tag tag--todo">Install required</span>
+          <span class="tag tag--var">--font-support</span>
+        </div>
+        <p>Soft rounded sans with a wide weight range. Use for supporting copy — subtitles, secondary lines under a headline, longer paragraphs on flyers and social posts. <b>Standing in today: Nunito.</b></p>
+        <div class="specimen">
+          <div class="label">Specimen — Nunito (stand-in)</div>
+          <div class="line" style="font-family: var(--font-support); font-weight: 700; font-size: 14pt">Open Monday to Sunday, 7:00 AM to 7:00 PM.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="font">
+      <div class="num">4</div>
+      <div style="flex: 1">
+        <div class="font-head">
+          <span class="face">TT Milks Casual Pie Base</span>
+          <span class="tag tag--todo">Install required</span>
+          <span class="tag tag--var">--font-accent</span>
+        </div>
+        <p>Playful casual display face for personality moments — promo stickers, "Grand Opening", seasonal offers. Use it sparingly. <b>Standing in today: Bagel Fat One</b> — loaded, but not yet wired to any element.</p>
+        <div class="specimen">
+          <div class="label">Specimen — Bagel Fat One (stand-in)</div>
+          <div class="line" style="font-family: var(--font-accent); font-size: 15pt">Grand Opening!</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="callout callout--warn">
+    <b>Font files.</b> The stand-ins above are what actually renders today — here and in every marketing frame. When licensed files for the other three land, add an <span style="font-family: var(--font-mono)">@font-face</span> rule and repoint the matching variable in <span style="font-family: var(--font-mono)">marketing/lib/frame.css</span>.
+  </div>
+
+  <div class="foot"><span>AVIT Laundry — Brand Kit</span><span>Page 3</span></div>
+</section>
+
+<!-- Page 4 — Logo -------------------------------------------------------- -->
+<section class="page">
+  <div class="kicker">Section 03</div>
+  <h2>Logo Assets</h2>
+  <div class="rule"></div>
+
+  <p class="intro">The mark is a washing machine icon — rounded square, door slot with an indicator dot, drum with a crescent highlight — paired with the AVIT LAUNDRY wordmark. Every file lives in <span style="font-family: var(--font-mono)">public/images/</span>, pre-trimmed to its content bounding box so it scales predictably at any height. Use the white variants on navy and violet fields, the colour variants on lilac and white.</p>
+
+  <div class="lockups">
+    <div class="lockup">
+      <div class="stage stage--lilac"><img src="../../public/images/AVIT_LAUNDRY_HORIZONTAL.png" alt=""></div>
+      <div class="cap"><b>AVIT_LAUNDRY_HORIZONTAL</b><span>Icon + wordmark. The default lockup — desktop nav and every marketing shell.</span></div>
+    </div>
+    <div class="lockup">
+      <div class="stage stage--violet"><img src="../../public/images/AVIT_LAUNDRY_HORIZONTAL_WHITE.png" alt=""></div>
+      <div class="cap"><b>…_HORIZONTAL_WHITE</b><span>Same lockup for violet and navy fields.</span></div>
+    </div>
+    <div class="lockup">
+      <div class="stage stage--lilac"><img src="../../public/images/AVIT_LAUNDRY_STACKED.png" alt="" style="max-height: 24mm"></div>
+      <div class="cap"><b>AVIT_LAUNDRY_STACKED</b><span>Icon above wordmark. Square and profile contexts.</span></div>
+    </div>
+    <div class="lockup">
+      <div class="stage stage--navy"><img src="../../public/images/AVIT_LAUNDRY_STACKED_WHITE.png" alt="" style="max-height: 24mm"></div>
+      <div class="cap"><b>…_STACKED_WHITE</b><span>Stacked lockup on dark.</span></div>
+    </div>
+    <div class="lockup">
+      <div class="stage stage--navy"><img src="../../public/images/AVIT_LAUNDRY_ICON_WHITE.png" alt="" style="max-height: 20mm"></div>
+      <div class="cap"><b>AVIT_LAUNDRY_ICON</b><span>Icon only, in colour and white. Small marks, mobile nav, favicons.</span></div>
+    </div>
+    <div class="lockup">
+      <div class="stage stage--lilac"><img src="../../public/images/AVIT_LAUNDRY_ICON_BOLD.png" alt="" style="max-height: 22mm"></div>
+      <div class="cap"><b>AVIT_LAUNDRY_ICON_BOLD</b><span>Bolder stroke, fills its frame. Large watermarks and hero use.</span></div>
+    </div>
+  </div>
+
+  <div class="callout">
+    <b>Do not use the SVGs.</b> <span style="font-family: var(--font-mono)">AVIT_LAUNDRY_LOGO.svg</span> and <span style="font-family: var(--font-mono)">AVIT_LAUNDRY_HORIZONTAL.svg</span> carry an older, incorrect icon design. They are kept in the repo but unreferenced — never pick them up for new work.
+  </div>
+
+  <div class="callout callout--warn">
+    <b>Never colour a single word inside a headline.</b> A tinted word in every frame reads as a template signature. Colour marks data — a chip, a stat, a CTA pill — never a word inside a sentence.
+  </div>
+
+  <div class="foot"><span>AVIT Laundry — Brand Kit</span><span>Page 4</span></div>
+</section>
+
+</body>
+</html>

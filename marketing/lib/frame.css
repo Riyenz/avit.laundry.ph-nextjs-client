@@ -1,8 +1,8 @@
-/* Shared brand shell for every Avit Laundry marketing frame.
+/* Shared brand shell for every AVIT Laundry marketing frame.
    Tunables are custom properties so a frame can nudge one value from frames.json
    ("vars") instead of forking the stylesheet.
 
-   Font note. The brand kit (Avit-Laundry-Brand-Kit.pdf) specs four faces — Borsok
+   Font note. The brand kit (marketing/brandkit/brandkit.html) specs four faces — Borsok
    (display), Fredoka (workhorse), Betm Rounded (supporting copy), TT Milks Casual
    Pie Base (playful accents). Only Fredoka is the actual licensed brand face; the
    other three are "install required" and no licensed files have been supplied yet.
@@ -18,7 +18,7 @@
 @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@300;400;500;600;700&family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;500;600;700;800&family=Bagel+Fat+One&display=swap');
 
 :root {
-  /* Avit Laundry brand palette — Avit-Laundry-Brand-Kit.pdf v1.0, Aug 2026 */
+  /* AVIT Laundry brand palette — marketing/brandkit/brandkit.html v1.1, Aug 2026 */
   --violet: #5f50e6;   /* PRIMARY — logo, buttons, title cards, main fill */
   --yellow: #ffde59;   /* ACCENT — highlights, pins, CTAs. Never a large field. */
   --lilac: #f0f0fd;    /* SURFACE — default background instead of pure white */

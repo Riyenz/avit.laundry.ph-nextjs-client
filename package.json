@@ -7,7 +7,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
-    "marketing:render": "node marketing/lib/render.mjs"
+    "marketing:render": "node marketing/lib/render.mjs",
+    "brandkit:render": "node marketing/brandkit/render.mjs"
   },
   "dependencies": {
     "@svgr/webpack": "^6.4.0",
