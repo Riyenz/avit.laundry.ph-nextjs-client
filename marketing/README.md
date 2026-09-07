@@ -106,6 +106,25 @@ already sourced there.
 All branches: open Monday to Sunday, 7:00 AM to 7:00 PM. One shared Facebook
 Page across all branches: `facebook.com/avit.laundry`.
 
+## Services & pricing
+
+Confirmed directly by the owner (2026-08-14), from the live service price
+list. This supersedes the ₱180 "Wash & Fold" figure sourced from an older
+sample receipt in `marketing/posts/avit-rewards-coming-soon/POST.md` — use
+the table below going forward.
+
+| Service | Price | What it covers |
+| --- | --- | --- |
+| Full Service (default) | ₱210 | Wash, Dry & Fold |
+| Express Service | ₱310 | Same Day Service |
+| Own Detergent and Fabcon | ₱200 | Customer-provided detergent and fabric conditioner |
+| Dry Only | ₱110 | Drying service only |
+| Wash Only | ₱110 | Washing service only |
+
+**Not yet confirmed:** which branch(es) offer Express Service, and the
+cutoff time for a same-day guarantee. Don't state either in copy until the
+owner confirms them.
+
 ## The shells (`marketing/lib/templates/`)
 
 | Template | Surface | Reach for it when |
@@ -124,6 +143,19 @@ one-word change. **Alternate shells so no two neighbours in a carousel
 match** — a run of identical dark centred frames reads as a template and
 gets scrolled past.
 
+### `"light": true` — put a night shell on Cloud Lilac
+
+Four of the six shells (`cover`, `poster`, `rail`, `screen`) are navy, so a
+carousel built from them alone lands nowhere near the Lilac 50 / Violet 30 /
+Navy 12 balance the brand kit asks for — it reads far darker than the brand.
+Add `"light": true` to a frame in `frames.json` to flip any of them onto
+Cloud Lilac; the renderer repoints the type, chips, rules and rail dots, and
+swaps the `_WHITE` lockups for their colour twins automatically.
+
+`paper` is already lilac and `card` already violet, so neither needs it.
+Reach for a navy frame when you want one deliberate dark beat in a carousel,
+not as the default.
+
 ## Building a post
 
 ```
@@ -141,9 +173,10 @@ Rules that keep it from reading as generated:
 - **Never invent a claim.** Prices, hours, phone, address, and payment
   methods should trace back to something already in the repo
   (`components/TopNavbar.js`, `components/home/HomeHeroSection.js`), the
-  Branches table above, or a real asset in `public/images/`. No production
-  site URL is confirmed live in this repo yet — point CTAs at the confirmed
-  Facebook Page (`facebook.com/avit.laundry`) until one exists.
+  Branches or Services & pricing tables above, or a real asset in
+  `public/images/`. No production site URL is confirmed live in this repo
+  yet — point CTAs at the confirmed Facebook Page
+  (`facebook.com/avit.laundry`) until one exists.
 - **Screens must be real captures**, wrapped in `screen.html` — never a CSS
   rebuild of the site, which drifts the moment either one changes.
 - **Furniture may repeat** (the logo, a phone number, a price) but don't

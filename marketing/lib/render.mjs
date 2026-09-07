@@ -71,9 +71,22 @@ function collectCaptures(outDir) {
   return captures
 }
 
-function applyFrame({ slots, chips, vars, captures }) {
+function applyFrame({ slots, chips, vars, captures, light }) {
   for (const [name, value] of Object.entries(vars)) {
     document.documentElement.style.setProperty(name, value)
+  }
+
+  /// The night shells hardcode the white lockups, which vanish on Cloud Lilac.
+  /// Both marks ship a colour twin under the same name minus the _WHITE suffix.
+  if (light) {
+    document.body.classList.add('light')
+
+    for (const image of document.querySelectorAll('img')) {
+      const source = image.getAttribute('src') ?? ''
+      if (source.includes('_WHITE')) {
+        image.setAttribute('src', source.replace('_WHITE', ''))
+      }
+    }
   }
 
   if (chips) {
@@ -124,6 +137,7 @@ async function renderPost(browser, slug) {
       await page.evaluate(applyFrame, {
         captures,
         chips: frame.chips ? buildChips(frame.chips) : null,
+        light: Boolean(frame.light),
         slots: frame.slots ?? {},
         vars: {
           '--canvas-w': `${size.width}px`,

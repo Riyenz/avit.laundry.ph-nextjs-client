@@ -83,30 +83,18 @@ body {
   pointer-events: none;
 }
 
-/* Soft circular blobs — the brand kit's own cover treatment, and a nod to
+/* Soft circular blob — the brand kit's own cover treatment, and a nod to
    laundry bubbles. CSS-only so no shell needs extra markup. */
-.bubbles::before,
 .bubbles::after {
   content: '';
   position: absolute;
-  border-radius: 50%;
-  pointer-events: none;
-}
-
-.bubbles::before {
-  width: 420px;
-  height: 420px;
-  right: -140px;
-  bottom: -160px;
-  background: var(--bubble-blue, rgb(95 80 230 / 0.35));
-}
-
-.bubbles::after {
   width: 170px;
   height: 170px;
   top: -50px;
   right: -30px;
+  border-radius: 50%;
   background: rgb(255 222 89 / 0.9);
+  pointer-events: none;
 }
 
 .watermark {
@@ -535,3 +523,67 @@ body.rail { background: var(--navy); color: #fff; }
 /* The base foot spans the whole canvas; on a padded, left-aligned shell that
    puts it hard against the edge. */
 .rail .foot { left: 92px; right: 92px; text-align: left; }
+
+/* ─── Light surface ──────────────────────────────────────────────────────────
+   Cloud Lilac is the brand's default background — half the balance the kit
+   asks for (Lilac 50 / Violet 30 / Navy 12 / Yellow 8). But cover, poster,
+   rail and screen are all night surfaces, so a carousel built from them alone
+   lands nowhere near it and reads far darker than the brand.
+
+   `"light": true` on a frame in frames.json flips any of those onto lilac and
+   repoints every rule that assumed a dark field. The renderer also swaps the
+   _WHITE lockups for their colour twins — see applyFrame in render.mjs. */
+
+body.light {
+  background:
+    radial-gradient(ellipse 60% 40% at 88% 6%, rgb(95 80 230 / 0.12), transparent 62%),
+    var(--lilac);
+  color: var(--navy);
+}
+
+/* Built for a violet bloom on navy; on lilac it only muddies the surface. */
+.light .glow { display: none; }
+
+.light .bubbles::after { background: rgb(255 222 89 / 0.85); }
+
+.light .watermark { opacity: 0.07; }
+
+.light .sub { color: rgb(24 20 57 / 0.62); }
+
+.light .chip {
+  color: rgb(24 20 57 / 0.72);
+  background: rgb(255 255 255 / 0.72);
+  border-color: rgb(24 20 57 / 0.12);
+}
+
+/* Same specificity as the rule above, so the hot chip needs restating here or
+   it loses its yellow to whichever lands later in the file. */
+.light .chip.hot {
+  color: var(--navy);
+  background: var(--yellow);
+  border-color: var(--yellow);
+}
+
+.light .foot { color: rgb(24 20 57 / 0.45); }
+.light .foot b { color: rgb(24 20 57 / 0.7); }
+
+.light .caption { color: var(--navy); }
+.light .note { color: rgb(24 20 57 / 0.55); }
+
+/* Poster's label is yellow — fine on navy, illegible on lilac. */
+.light.poster .label { color: var(--violet); }
+
+/* Rail draws its connectors, dots and step text for white-on-dark. */
+.light.rail .step::before { background: rgb(24 20 57 / 0.16); }
+
+.light.rail .step::after {
+  background: var(--lilac);
+  border-color: rgb(24 20 57 / 0.25);
+}
+
+.light.rail .step.now::after { background: var(--violet); border-color: var(--violet); }
+
+.light.rail .when { color: rgb(24 20 57 / 0.45); }
+.light.rail .step.now .when { color: var(--violet); }
+.light.rail .what { color: rgb(24 20 57 / 0.72); }
+.light.rail .step.now .what { color: var(--navy); }

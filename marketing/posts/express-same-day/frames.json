@@ -1,0 +1,47 @@
+{
+  "frames": [
+    {
+      "html": "cover.html",
+      "out": "01-teaser.png",
+      "light": true,
+      "slots": {
+        "title": "Express Service — same-day laundry at AVIT Laundry",
+        "heading": "Need it back today?<br><em>Try Express.</em>",
+        "sub": "Same-day wash, dry & fold for ₱310 — regular Full Service is ₱210. Message us for today's cutoff.",
+        "url": "facebook.com/avit.laundry",
+        "foot": "<b>AVIT Laundry</b> &nbsp;·&nbsp; Open daily, 7am–7pm"
+      },
+      "chips": [
+        "Same-day turnaround",
+        { "label": "₱310 per load", "hot": true }
+      ]
+    },
+    {
+      "html": "rail.html",
+      "out": "02-how-it-works.png",
+      "light": true,
+      "slots": {
+        "title": "How Express works — AVIT Laundry",
+        "lede": "How Express works",
+        "w1": "Step 1",
+        "t1": "Drop off or book a pickup.",
+        "w2": "Step 2",
+        "t2": "We wash, dry & fold it the same day.",
+        "w3": "Step 3",
+        "t3": "Pick up or get it delivered — same day.",
+        "foot": "<b>Express Service</b> &nbsp;·&nbsp; ₱310 per load"
+      }
+    },
+    {
+      "html": "card.html",
+      "out": "03-get-in-touch.png",
+      "slots": {
+        "title": "Ask about Express — AVIT Laundry",
+        "label": "Get in touch",
+        "heading": "Ask about Express today.",
+        "sub": "Call or message us to confirm today's cutoff time.",
+        "foot": "<b>Call anytime</b> &nbsp;·&nbsp; +63 976 339 9092"
+      }
+    }
+  ]
+}
